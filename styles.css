@@ -1,0 +1,173 @@
+@font-face {
+  font-family: Manrope;
+  src: url("assets/manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink: #19183a;
+  --sub: #51546f;
+  --purple: #6336ce;
+  --line: #dfdfef;
+  --sky: #f6f6fe;
+  --night: #100f30;
+  font: 500 100%/1.65 Manrope, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--sky);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, figure { margin: 0 }
+h1, h2, h3, .brand { line-height: 1.2; font-weight: 800; letter-spacing: -.035em }
+h2 { font-size: clamp(1.55rem, 2.1vw, 2rem) }
+h3 { font-size: 1.2rem }
+a { color: var(--purple); text-underline-offset: .2em; font-weight: 700 }
+a:hover { text-decoration-thickness: 2px }
+button, summary { cursor: pointer; font: inherit; color: inherit }
+button { display: grid; place-items: center; background: none; border: 0; padding: 0; border-radius: 50%; width: 42px; height: 42px }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
+:focus-visible { outline: 3px solid #186fec; outline-offset: 3px }
+.hero :focus-visible, footer :focus-visible { outline-color: #ffdd86 }
+.skip { position: absolute; z-index: 1; padding: .75em; background: white; transform: translateY(-150%) }
+.skip:focus { transform: none }
+.wrap { width: min(86%, 1180px); margin: auto }
+header { background: white }
+.head, .brand, nav, .actions, .address, .button, .row, .controls, footer .wrap { display: flex; align-items: center }
+.head, .row { justify-content: space-between }
+.head a, .hero a, footer a { color: inherit; text-decoration: none }
+.brand { font-size: 1.22rem; gap: 13px }
+.brand img { border-radius: 24% }
+.head nav { gap: clamp(24px, 3vw, 48px); font-size: .97rem }
+.head nav a { display: grid; place-items: center; height: 80px; position: relative }
+.head nav a:hover, .head [aria-current] { color: var(--purple) }
+.head [aria-current]::after {
+  content: ""; position: absolute; bottom: 0; width: 100%; height: 4px;
+  background: var(--purple); border-radius: 4px 4px 0 0;
+}
+.hero {
+  position: relative; isolation: isolate; background: var(--night); color: white;
+  display: grid; min-height: clamp(370px, 30vw, 490px); padding-block: 55px;
+}
+.cover {
+  position: absolute; right: 0; top: 0; width: 67%; height: 100%;
+  object-fit: cover; object-position: 50% 45%; z-index: -2;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--night) 8%, #21164a 33.5%, #21164aee 38%, #27164c66 51%, transparent 63%);
+}
+h1 { font-size: clamp(3.25rem,5.15vw,5.15rem); letter-spacing: -.055em; line-height: 1.08 }
+.hero p { color: #efebff; font-size: clamp(1rem,1.36vw,1.23rem); width: min(44%,24em); margin-top: 18px; line-height: 1.55 }
+.actions { gap: 24px; margin-top: 32px; flex-wrap: wrap }
+.button {
+  font-weight: 800; padding: 15px 24px; gap: 11px; border-radius: 12px;
+  background: linear-gradient(115deg,#7443ef,#5b2bcb); box-shadow: inset 0 1px 0 #ffffff50, 0 6px 24px #08032940;
+}
+.button:hover { background: #5328c3 }
+.address { position: relative; font-size: .98rem }
+.address a:hover, footer a:hover { text-decoration: underline }
+.address button { color: #d8ceff }
+.address button:hover { color: white; background: #ffffff18 }
+.address button svg { width: 18px }
+#status { position: absolute; top: 100%; font-size: .86rem; color: white; width: max-content; max-width: 100% }
+.columns, .policy { display: grid; grid-template-columns: 1.37fr 1fr; gap: 7%; padding-block: clamp(42px,4.5vw,76px) 90px }
+#faq, article h2 { scroll-margin-top: 24px }
+.columns h2, .row { min-height: 42px; display: flex; align-items: center }
+#faq h2, .row { margin-bottom: 22px }
+details { border-bottom: 1px solid var(--line) }
+details:first-of-type { border-top: 1px solid var(--line) }
+summary {
+  list-style: none; display: flex; align-items: center; gap: 16px; padding: 23px 0;
+  line-height: 1.45; font-size: 1.07rem; font-weight: 750; letter-spacing: -.012em;
+}
+summary::-webkit-details-marker { display: none }
+summary svg, summary:hover, details[open] summary { color: var(--purple) }
+summary::after {
+  content: ""; width: 16px; height: 16px; flex: none; margin: 0 4px 0 auto;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+details[open] summary::after { background-size: 100% 2px, 0 0 }
+details p { color: var(--sub); padding: 0 26px 24px 38px; margin-top: -7px }
+.controls { gap: 10px }
+.controls button { background: white; border: 1px solid var(--line) }
+.controls button:hover { background: var(--purple); color: white }
+figure { background: white; border-radius: 17px; overflow: hidden; box-shadow: 0 6px 32px #2322640d }
+figure:not([hidden]) + figure { margin-top: 18px }
+figure img { display: block; width: 100%; height: auto }
+figcaption { padding: 22px 24px 25px }
+figcaption span { float: right; color: var(--purple); font-size: .91rem; font-weight: 800 }
+figcaption p { color: var(--sub); margin-top: 9px }
+footer { background: var(--night); color: #eeeafa; font-size: .92rem }
+footer .wrap { flex-wrap: wrap; padding-block: 36px; gap: 18px 34px }
+footer strong { color: white; margin-right: auto; font-size: 1rem }
+.compact { min-height: clamp(255px,21vw,365px) }
+.compact .cover { object-position: center 50% }
+.compact h1 { font-size: clamp(2.8rem,4.4vw,4.6rem) }
+.policy { grid-template-columns: 1fr 2.65fr; max-width: 1080px }
+.policy nav { flex-direction: column; align-items: flex-start; align-self: start; position: sticky; top: 28px }
+.policy nav h2 { font-size: 1.25rem; margin-bottom: 12px }
+.policy nav a { padding-block: 7px; text-decoration: none; color: var(--sub) }
+.policy nav a:hover { color: var(--purple); text-decoration: underline }
+article { font-size: 1.06rem; line-height: 1.8; color: #373852; overflow-wrap: anywhere }
+article h2 { margin: 42px 0 16px; color: var(--ink); font-size: 1.65rem }
+article p + p, article li + li { margin-top: 14px }
+article ul { padding-left: 1.25em }
+li::marker { color: var(--purple) }
+@media (max-width: 1050px) {
+  .wrap { width: 90% }
+  .columns { gap: 5%; grid-template-columns: 1.18fr 1fr }
+  .actions { gap: 12px }
+  .button { padding: 13px 16px }
+  .cover { width: 62% }
+  .hero::before { background: linear-gradient(90deg,var(--night),#21164a 40%,transparent 66%) }
+  .hero p { width: 47% }
+  .policy { grid-template-columns: 1fr 2.4fr; gap: 5% }
+}
+@media (max-width: 840px) {
+  .columns, .policy { grid-template-columns: 1fr; gap: 42px; padding-block: 38px 56px }
+  .policy nav { position: static }
+  .tips { max-width: 600px; width: 100%; justify-self: center }
+  .head nav { gap: 20px }
+  .brand { font-size: 1.08rem }
+  .actions { flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 20px }
+  h1 { font-size: 2.85rem }
+  .hero { padding-block: 42px }
+  footer strong { width: 100% }
+}
+@media (max-width: 680px) {
+  .head { flex-direction: column; padding-top: 12px }
+  .brand { gap: 10px; font-size: 1.05rem }
+  .brand img { width: 36px; height: 36px }
+  .head nav { justify-content: space-around; width: 100%; max-width: 395px; font-size: .925rem; gap: 0 }
+  .head nav a { height: 48px }
+  .head [aria-current]::after { height: 3px }
+  .hero { padding: min(51vw,290px) 0 38px; min-height: 0 }
+  .cover { width: 100%; height: min(61vw,350px) }
+  .hero::before { background: linear-gradient(transparent 48%, #100f3080 70%, var(--night) 100%); height: min(61vw,350px) }
+  h1, .compact h1 { font-size: clamp(2.25rem,10vw,3.35rem) }
+  .hero p { margin-top: 12px; width: auto; max-width: 30em }
+  .actions { flex-direction: row; align-items: center; gap: 8px 16px }
+  .address, .button { font-size: .91rem }
+  .button { padding: 12px 14px; gap: 8px }
+  .button svg { width: 19px }
+  .address button { width: 35px }
+  .compact { padding: 42px 0 }
+  .compact .cover { height: 100%; width: 58%; object-position: 50% 45% }
+  .compact::before { height: 100%; background: linear-gradient(90deg,var(--night) 42%,#100f30a6 70%,#100f3044) }
+  .compact h1 { font-size: 2rem }
+  .compact p { font-size: .87rem; max-width: 18ch }
+  .compact time { display: block }
+  .columns, .policy { padding-block: 28px 46px; gap: 32px }
+  .columns h2 { font-size: clamp(1.28rem,5.8vw,1.65rem) }
+  #faq h2, .row { margin-bottom: 14px }
+  summary { font-size: 1rem; gap: 12px; padding-block: 19px }
+  summary svg { width: 20px }
+  details p { padding: 0 6px 20px 0; margin: 0 }
+  figcaption { padding: 18px }
+  footer .wrap { flex-direction: column; align-items: flex-start; gap: 15px }
+  article { font-size: 1rem }
+  article h2 { font-size: 1.42rem; margin-top: 32px }
+  .policy nav { border-bottom: 1px solid var(--line); padding-bottom: 20px }
+}
